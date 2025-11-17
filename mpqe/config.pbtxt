@@ -1,0 +1,38 @@
+name: "mpqe_model"
+backend: "onnxruntime"
+
+input [
+  {
+    name: "anchor_ids"
+    data_type: TYPE_INT64
+    dims: [-1, 1]
+  },
+  {
+    name: "var_ids"
+    data_type: TYPE_INT64
+    dims: [3]                    
+  },
+  {
+    name: "edge_index"
+    data_type: TYPE_INT64
+    dims: [2, -1]               
+  },
+  {
+    name: "edge_type"
+    data_type: TYPE_INT64
+    dims: [-1]                  
+  },
+  {
+    name: "target_nodes"
+    data_type: TYPE_INT64
+    dims: [-1]
+  }
+]
+
+output [
+  {
+    name: "scores"
+    data_type: TYPE_FP32
+    dims: [-1]
+  }
+]
